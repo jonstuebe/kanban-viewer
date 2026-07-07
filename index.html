@@ -305,6 +305,26 @@
   let dirHandle = null; // File System Access API handle, when available
   const supportsFSA = 'showDirectoryPicker' in window;
 
+  const AUTO_REFRESH_MS = 5000;
+  let autoRefreshTimer = null;
+  let refreshing = false; // guard against overlapping reloads
+
+  // Silently re-read the open folder; skips if a read is already in flight.
+  async function autoRefresh(){
+    if (!dirHandle || refreshing) return;
+    refreshing = true;
+    try {
+      await loadFromDirHandle(dirHandle);
+    } catch(e){ /* folder may be gone/unreadable — keep last view */ }
+    finally { refreshing = false; }
+  }
+
+  // Begins auto-refresh once a folder handle is available (FSA path only).
+  function startAutoRefresh(){
+    if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+    autoRefreshTimer = setInterval(autoRefresh, AUTO_REFRESH_MS);
+  }
+
   const KNOWN_ORDER = [
     'backlog','idea','ideas','open','todo','to-do','unsorted',
     'fog','foggy','fog-of-war','investigating','investigation','research','researching',
@@ -521,7 +541,8 @@
 
     board.style.display = statuses.length ? 'flex' : 'none';
     dropzone.style.display = statuses.length ? 'none' : 'block';
-    statusLine.textContent = `${allTickets.length} ticket${allTickets.length === 1 ? '' : 's'} loaded`;
+    statusLine.textContent = `${allTickets.length} ticket${allTickets.length === 1 ? '' : 's'} loaded`
+      + (autoRefreshTimer ? ` · auto-refreshing every ${AUTO_REFRESH_MS / 1000}s` : '');
   }
 
   function renderCard(t){
@@ -606,6 +627,7 @@
         statusLine.textContent = 'loading…';
         await loadFromDirHandle(dirHandle);
         refreshBtn.style.display = 'inline-block';
+        startAutoRefresh();
       } catch(e){ /* user cancelled */ }
     } else {
       fileInput.click();
