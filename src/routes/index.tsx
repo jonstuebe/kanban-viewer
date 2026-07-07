@@ -3,8 +3,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { WayfinderBoard } from "@/components/wayfinder-board";
 
 export const Route = createFileRoute("/")({
-	// `folder` holds the name of the last-opened tickets folder so it survives a
-	// reload. The handle itself lives in IndexedDB (see lib/handle-store).
+	// `folder` holds an opaque, hashed token for the last-opened tickets folder so
+	// selection survives a reload without leaking the folder name into the URL.
+	// The handle itself lives in IndexedDB (see lib/handle-store).
 	validateSearch: (search: Record<string, unknown>): { folder?: string } => ({
 		folder: typeof search.folder === "string" ? search.folder : undefined,
 	}),
@@ -17,8 +18,8 @@ function Home() {
 
 	return (
 		<WayfinderBoard
-			folderName={folder}
-			onFolderNameChange={(name) => navigate({ search: { folder: name }, replace: true })}
+			folderId={folder}
+			onFolderIdChange={(id) => navigate({ search: { folder: id }, replace: true })}
 		/>
 	);
 }

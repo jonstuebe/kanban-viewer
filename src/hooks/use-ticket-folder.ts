@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
 	clearDirHandle,
+	hashFolderId,
 	loadDirHandle,
 	queryReadPermission,
 	requestReadPermission,
@@ -29,6 +30,10 @@ export interface TicketFolder {
 	canRefresh: boolean;
 	/** a folder from a previous session is stored but needs a click to re-grant access */
 	needsPermission: boolean;
+	/** restoring a URL-named folder on load — render a loading state, not the empty state */
+	restoring: boolean;
+	/** human-readable name of the open (or stored-but-locked) folder, for display */
+	folderLabel: string | undefined;
 	openFolder: () => Promise<void>;
 	resumeFolder: () => Promise<void>;
 	refresh: () => Promise<void>;
@@ -37,10 +42,10 @@ export interface TicketFolder {
 }
 
 interface UseTicketFolderOptions {
-	/** folder name persisted in the URL, if any */
-	folderName?: string;
+	/** opaque folder token persisted in the URL, if any (see hashFolderId) */
+	folderId?: string;
 	/** update the URL when the opened folder changes (or is cleared) */
-	onFolderNameChange: (name: string | undefined) => void;
+	onFolderIdChange: (id: string | undefined) => void;
 }
 
 /**
@@ -53,15 +58,19 @@ interface UseTicketFolderOptions {
  * or offer a one-click resume when it doesn't.
  */
 export function useTicketFolder({
-	folderName,
-	onFolderNameChange,
+	folderId,
+	onFolderIdChange,
 }: UseTicketFolderOptions): TicketFolder {
 	const [tickets, setTickets] = useState<Ticket[]>([]);
 	const [loaded, setLoaded] = useState(false);
-	const [status, setStatus] = useState("no folder loaded");
+	const [status, setStatus] = useState(() => (folderId ? "restoring…" : "no folder loaded"));
 	const [busy, setBusy] = useState(false);
 	const [autoRefreshing, setAutoRefreshing] = useState(false);
 	const [needsPermission, setNeedsPermission] = useState(false);
+	const [folderLabel, setFolderLabel] = useState<string | undefined>(undefined);
+	// True from first render whenever the URL names a folder, so we render a
+	// loading state instead of flashing the empty state before restore resolves.
+	const [restoring, setRestoring] = useState(() => Boolean(folderId));
 
 	const dirHandle = useRef<FileSystemDirectoryHandle | null>(null);
 	const refreshing = useRef(false);
@@ -79,18 +88,19 @@ export function useTicketFolder({
 		async (handle: FileSystemDirectoryHandle) => {
 			dirHandle.current = handle;
 			setNeedsPermission(false);
+			setFolderLabel(handle.name);
 			setBusy(true);
 			setStatus("loading…");
 			try {
 				apply(await loadFromDirHandle(handle));
 				setAutoRefreshing(true);
 				await saveDirHandle(handle);
-				onFolderNameChange(handle.name);
+				onFolderIdChange(await hashFolderId(handle.name));
 			} finally {
 				setBusy(false);
 			}
 		},
-		[apply, onFolderNameChange],
+		[apply, onFolderIdChange],
 	);
 
 	const openFolder = useCallback(async () => {
@@ -155,28 +165,37 @@ export function useTicketFolder({
 	useEffect(() => {
 		if (restored.current) return;
 		restored.current = true;
-		if (!folderName || !supportsFSA()) return;
+		if (!folderId || !supportsFSA()) {
+			setRestoring(false);
+			return;
+		}
 		let cancelled = false;
 		(async () => {
-			const handle = await loadDirHandle();
-			if (cancelled || !handle || handle.name !== folderName) {
-				// stored handle is gone or no longer matches the URL — drop the stale name
-				if (!cancelled) onFolderNameChange(undefined);
-				await clearDirHandle();
-				return;
-			}
-			dirHandle.current = handle;
-			if ((await queryReadPermission(handle)) === "granted") {
-				if (!cancelled) await adoptHandle(handle);
-			} else if (!cancelled) {
-				setNeedsPermission(true);
-				setStatus(`click to reopen “${folderName}”`);
+			try {
+				const handle = await loadDirHandle();
+				const matches = handle && (await hashFolderId(handle.name)) === folderId;
+				if (cancelled || !handle || !matches) {
+					// stored handle is gone or no longer matches the URL — drop the stale token
+					if (!cancelled) onFolderIdChange(undefined);
+					await clearDirHandle();
+					return;
+				}
+				dirHandle.current = handle;
+				setFolderLabel(handle.name);
+				if ((await queryReadPermission(handle)) === "granted") {
+					if (!cancelled) await adoptHandle(handle);
+				} else if (!cancelled) {
+					setNeedsPermission(true);
+					setStatus(`click to reopen “${handle.name}”`);
+				}
+			} finally {
+				if (!cancelled) setRestoring(false);
 			}
 		})();
 		return () => {
 			cancelled = true;
 		};
-	}, [folderName, adoptHandle, onFolderNameChange]);
+	}, [folderId, adoptHandle, onFolderIdChange]);
 
 	// Silently re-read the open folder every few seconds (FSA path only).
 	useEffect(() => {
@@ -203,6 +222,8 @@ export function useTicketFolder({
 		autoRefreshing,
 		canRefresh: dirHandle.current !== null,
 		needsPermission,
+		restoring,
+		folderLabel,
 		openFolder,
 		resumeFolder,
 		refresh,

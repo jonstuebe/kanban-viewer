@@ -11,13 +11,13 @@ import { groupIntoColumns, type Ticket } from "@/lib/tickets";
 import { cn } from "@/lib/utils";
 
 export function WayfinderBoard({
-	folderName,
-	onFolderNameChange,
+	folderId,
+	onFolderIdChange,
 }: {
-	folderName?: string;
-	onFolderNameChange: (name: string | undefined) => void;
+	folderId?: string;
+	onFolderIdChange: (id: string | undefined) => void;
 }) {
-	const folder = useTicketFolder({ folderName, onFolderNameChange });
+	const folder = useTicketFolder({ folderId, onFolderIdChange });
 	const { theme, toggle } = useTheme();
 	const [selected, setSelected] = useState<Ticket | null>(null);
 	const [dragging, setDragging] = useState(false);
@@ -71,9 +71,6 @@ export function WayfinderBoard({
 				</div>
 
 				<div className="flex flex-wrap items-center gap-2">
-					<span className="mr-1 hidden max-w-[22ch] truncate font-mono text-[11px] text-ink-muted sm:inline">
-						{folder.status}
-					</span>
 					{folder.canRefresh && (
 						<Button
 							variant="secondary"
@@ -121,13 +118,15 @@ export function WayfinderBoard({
 							/>
 						))}
 					</div>
+				) : folder.restoring ? (
+					<BoardSkeleton />
 				) : (
 					<div className="mx-auto mt-6 flex max-w-md flex-col items-center gap-3 rounded-xl border border-dashed border-border bg-surface px-6 py-16 text-center">
-						{folder.needsPermission && folderName ? (
+						{folder.needsPermission && folder.folderLabel ? (
 							<>
 								<p className="text-sm text-ink-muted">
 									Pick up where you left off with{" "}
-									<span className="font-medium text-ink">“{folderName}”</span>.
+									<span className="font-medium text-ink">“{folder.folderLabel}”</span>.
 								</p>
 								<Button size="sm" onClick={() => void folder.resumeFolder()} disabled={folder.busy}>
 									<RotateCcw />
@@ -168,6 +167,41 @@ export function WayfinderBoard({
 			</div>
 
 			<TicketDialog ticket={selected} onClose={() => setSelected(null)} />
+		</div>
+	);
+}
+
+// Mirrors the real column layout so restoring a folder from the URL doesn't
+// flash the empty state before cards render.
+const SKELETON_COLUMNS = [3, 2, 4, 2];
+
+function BoardSkeleton() {
+	return (
+		<div
+			aria-hidden
+			className="flex items-start gap-4 overflow-hidden pb-4"
+			role="status"
+			aria-label="Loading board"
+		>
+			{SKELETON_COLUMNS.map((cards, col) => (
+				<div
+					key={col}
+					className="flex w-72 shrink-0 animate-pulse flex-col overflow-hidden rounded-lg border border-border bg-surface"
+				>
+					<div className="flex items-center justify-between border-b border-border px-3 py-2.5">
+						<div className="h-3.5 w-24 rounded bg-overlay" />
+						<div className="h-4 w-5 rounded-sm bg-overlay" />
+					</div>
+					<div className="flex flex-col gap-2 p-2.5">
+						{Array.from({ length: cards }).map((_, i) => (
+							<div key={i} className="rounded-md border border-border bg-elevated p-3">
+								<div className="mb-2 h-3 w-4/5 rounded bg-overlay" />
+								<div className="h-3 w-2/5 rounded bg-overlay" />
+							</div>
+						))}
+					</div>
+				</div>
+			))}
 		</div>
 	);
 }
