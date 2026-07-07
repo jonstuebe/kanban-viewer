@@ -46,9 +46,7 @@ export function useTicketFolder(): TicketFolder {
 		setLoaded(true);
 		setStatus(
 			`${next.length} ticket${next.length === 1 ? "" : "s"} loaded` +
-				(dirHandle.current
-					? ` · auto-refreshing every ${AUTO_REFRESH_MS / 1000}s`
-					: ""),
+				(dirHandle.current ? ` · auto-refreshing every ${AUTO_REFRESH_MS / 1000}s` : ""),
 		);
 	}, []);
 

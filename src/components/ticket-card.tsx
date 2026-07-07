@@ -21,12 +21,8 @@ export function TicketCard({
 				ticket.claimed && "wf-claimed hover:border-amber",
 			)}
 		>
-			<div className="font-mono text-[10px] tracking-wide text-amber">
-				{ticket.id}
-			</div>
-			<div className="mt-1 text-sm leading-snug text-foreground">
-				{ticket.title}
-			</div>
+			<div className="font-mono text-[10px] tracking-wide text-amber">{ticket.id}</div>
+			<div className="mt-1 text-sm leading-snug text-foreground">{ticket.title}</div>
 
 			{ticket.tags.length > 0 && (
 				<div className="mt-2 flex flex-wrap gap-1.5">

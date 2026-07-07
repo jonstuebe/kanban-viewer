@@ -11,169 +11,154 @@
 */
 :root,
 .dark {
-  --radius: 0.5rem;
+	--radius: 0.5rem;
 
-  /* raw Wayfinder palette */
-  --wf-ink: #e8e6dd;
-  --wf-dim: #a7a493;
-  --wf-bg-deep: #151a1e;
-  --wf-bg-panel: #1c2227;
-  --wf-bg-card: #242b30;
-  --wf-line: #3a4248;
-  --wf-moss: #6f8f6a;
-  --wf-moss-bright: #9bc194;
-  --wf-amber: #c99a4b;
-  --wf-fog: rgba(200, 205, 200, 0.1);
+	/* raw Wayfinder palette */
+	--wf-ink: #e8e6dd;
+	--wf-dim: #a7a493;
+	--wf-bg-deep: #151a1e;
+	--wf-bg-panel: #1c2227;
+	--wf-bg-card: #242b30;
+	--wf-line: #3a4248;
+	--wf-moss: #6f8f6a;
+	--wf-moss-bright: #9bc194;
+	--wf-amber: #c99a4b;
+	--wf-fog: rgba(200, 205, 200, 0.1);
 
-  /* shadcn semantic tokens */
-  --background: var(--wf-bg-deep);
-  --foreground: var(--wf-ink);
+	/* shadcn semantic tokens */
+	--background: var(--wf-bg-deep);
+	--foreground: var(--wf-ink);
 
-  --card: var(--wf-bg-panel);
-  --card-foreground: var(--wf-ink);
+	--card: var(--wf-bg-panel);
+	--card-foreground: var(--wf-ink);
 
-  --popover: var(--wf-bg-panel);
-  --popover-foreground: var(--wf-ink);
+	--popover: var(--wf-bg-panel);
+	--popover-foreground: var(--wf-ink);
 
-  --primary: var(--wf-moss);
-  --primary-foreground: #101512;
+	--primary: var(--wf-moss);
+	--primary-foreground: #101512;
 
-  --secondary: var(--wf-bg-card);
-  --secondary-foreground: var(--wf-ink);
+	--secondary: var(--wf-bg-card);
+	--secondary-foreground: var(--wf-ink);
 
-  --muted: var(--wf-bg-card);
-  --muted-foreground: var(--wf-dim);
+	--muted: var(--wf-bg-card);
+	--muted-foreground: var(--wf-dim);
 
-  --accent: #2b3339;
-  --accent-foreground: var(--wf-ink);
+	--accent: #2b3339;
+	--accent-foreground: var(--wf-ink);
 
-  --destructive: #b4553f;
-  --destructive-foreground: #f5e9e5;
+	--destructive: #b4553f;
+	--destructive-foreground: #f5e9e5;
 
-  --border: var(--wf-line);
-  --input: var(--wf-line);
-  --ring: var(--wf-moss-bright);
+	--border: var(--wf-line);
+	--input: var(--wf-line);
+	--ring: var(--wf-moss-bright);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-card-foreground: var(--card-foreground);
+	--color-popover: var(--popover);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
 
-  /* Wayfinder accents exposed as utilities (text-amber, bg-moss, …) */
-  --color-amber: var(--wf-amber);
-  --color-moss: var(--wf-moss);
-  --color-moss-bright: var(--wf-moss-bright);
-  --color-fog: var(--wf-fog);
+	/* Wayfinder accents exposed as utilities (text-amber, bg-moss, …) */
+	--color-amber: var(--wf-amber);
+	--color-moss: var(--wf-moss);
+	--color-moss-bright: var(--wf-moss-bright);
+	--color-fog: var(--wf-fog);
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
 
-  --font-sans:
-    "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --font-serif:
-    "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --font-mono: "SF Mono", "IBM Plex Mono", Menlo, Consolas, monospace;
+	--font-sans: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+	--font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+	--font-mono: "SF Mono", "IBM Plex Mono", Menlo, Consolas, monospace;
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-    box-sizing: border-box;
-  }
+	* {
+		@apply border-border outline-ring/50;
+		box-sizing: border-box;
+	}
 
-  html,
-  body,
-  #app {
-    min-height: 100%;
-  }
+	html,
+	body,
+	#app {
+		min-height: 100%;
+	}
 
-  body {
-    margin: 0;
-    @apply bg-background text-foreground font-serif antialiased;
-    background-image:
-      radial-gradient(
-        ellipse at 15% -10%,
-        rgba(111, 143, 106, 0.1),
-        transparent 55%
-      ),
-      radial-gradient(
-        ellipse at 90% 0%,
-        rgba(201, 154, 75, 0.06),
-        transparent 45%
-      );
-    background-attachment: fixed;
-  }
+	body {
+		margin: 0;
+		@apply bg-background text-foreground font-serif antialiased;
+		background-image:
+			radial-gradient(ellipse at 15% -10%, rgba(111, 143, 106, 0.1), transparent 55%),
+			radial-gradient(ellipse at 90% 0%, rgba(201, 154, 75, 0.06), transparent 45%);
+		background-attachment: fixed;
+	}
 
-  /* thin, mossy scrollbars, matching the original */
-  ::-webkit-scrollbar {
-    height: 8px;
-    width: 8px;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--wf-line);
-    border-radius: 4px;
-  }
+	/* thin, mossy scrollbars, matching the original */
+	::-webkit-scrollbar {
+		height: 8px;
+		width: 8px;
+	}
+	::-webkit-scrollbar-thumb {
+		background: var(--wf-line);
+		border-radius: 4px;
+	}
 }
 
 /* the claimed-card lantern glow — a staked claim against the fog */
 @keyframes wf-claim-glow {
-  0%,
-  100% {
-    box-shadow:
-      0 0 0 1px rgba(201, 154, 75, 0.22),
-      0 0 10px -4px rgba(201, 154, 75, 0.4);
-  }
-  50% {
-    box-shadow:
-      0 0 0 1px rgba(201, 154, 75, 0.32),
-      0 0 18px -3px rgba(201, 154, 75, 0.7);
-  }
+	0%,
+	100% {
+		box-shadow:
+			0 0 0 1px rgba(201, 154, 75, 0.22),
+			0 0 10px -4px rgba(201, 154, 75, 0.4);
+	}
+	50% {
+		box-shadow:
+			0 0 0 1px rgba(201, 154, 75, 0.32),
+			0 0 18px -3px rgba(201, 154, 75, 0.7);
+	}
 }
 .wf-claimed {
-  border-color: var(--wf-amber);
-  background:
-    linear-gradient(
-      180deg,
-      rgba(201, 154, 75, 0.1),
-      rgba(201, 154, 75, 0.02)
-    ),
-    var(--wf-bg-card);
-  box-shadow:
-    0 0 0 1px rgba(201, 154, 75, 0.25),
-    0 0 14px -4px rgba(201, 154, 75, 0.55);
-  animation: wf-claim-glow 3.2s ease-in-out infinite;
+	border-color: var(--wf-amber);
+	background:
+		linear-gradient(180deg, rgba(201, 154, 75, 0.1), rgba(201, 154, 75, 0.02)), var(--wf-bg-card);
+	box-shadow:
+		0 0 0 1px rgba(201, 154, 75, 0.25),
+		0 0 14px -4px rgba(201, 154, 75, 0.55);
+	animation: wf-claim-glow 3.2s ease-in-out infinite;
 }
 .wf-claimed::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: linear-gradient(180deg, var(--wf-amber), transparent);
-  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 3px;
+	background: linear-gradient(180deg, var(--wf-amber), transparent);
+	border-radius: var(--radius-sm) 0 0 var(--radius-sm);
 }
 @media (prefers-reduced-motion: reduce) {
-  .wf-claimed {
-    animation: none;
-  }
+	.wf-claimed {
+		animation: none;
+	}
 }

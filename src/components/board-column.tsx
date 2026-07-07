@@ -35,9 +35,7 @@ export function BoardColumn({
 
 			<div className="relative z-10 flex flex-col gap-2.5 overflow-y-auto p-3">
 				{count === 0 ? (
-					<div className="px-0.5 py-1.5 font-mono text-[11px] text-muted-foreground">
-						— none —
-					</div>
+					<div className="px-0.5 py-1.5 font-mono text-[11px] text-muted-foreground">— none —</div>
 				) : (
 					column.tickets.map((ticket) => (
 						<TicketCard key={ticket.path} ticket={ticket} onSelect={onSelect} />

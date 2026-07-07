@@ -15,10 +15,7 @@ export function WayfinderBoard() {
 	const [dragging, setDragging] = useState(false);
 	const fileInputRef = useRef<HTMLInputElement>(null);
 
-	const columns = useMemo(
-		() => groupIntoColumns(folder.tickets),
-		[folder.tickets],
-	);
+	const columns = useMemo(() => groupIntoColumns(folder.tickets), [folder.tickets]);
 
 	// `webkitdirectory` isn't in React's input types — set it imperatively.
 	useEffect(() => {
@@ -35,7 +32,6 @@ export function WayfinderBoard() {
 	};
 
 	return (
-		// biome-ignore lint/a11y/noStaticElementInteractions: page-level folder drop target; drag-and-drop has no keyboard equivalent and the folder picker button is the accessible path
 		<div
 			className="min-h-dvh"
 			onDragOver={(e) => {
@@ -60,18 +56,14 @@ export function WayfinderBoard() {
 					<span className="font-mono text-[11px] tracking-[0.18em] text-moss-bright uppercase">
 						Wayfinder · Ticket Map
 					</span>
-					<h1 className="text-3xl font-medium tracking-tight">
-						Wayfinder Board
-					</h1>
+					<h1 className="text-3xl font-medium tracking-tight">Wayfinder Board</h1>
 					<p className="text-[13px] text-muted-foreground">
 						A live view of the tickets charting a route through the fog.
 					</p>
 				</div>
 
 				<div className="flex flex-wrap items-center gap-2.5">
-					<span className="font-mono text-[11px] text-muted-foreground">
-						{folder.status}
-					</span>
+					<span className="font-mono text-[11px] text-muted-foreground">{folder.status}</span>
 					{folder.canRefresh && (
 						<Button
 							variant="outline"
@@ -125,11 +117,10 @@ export function WayfinderBoard() {
 						)}
 					>
 						Drop your wayfinder tickets folder here, or{" "}
-						<strong className="text-foreground">Open tickets folder</strong>{" "}
-						above.
+						<strong className="text-foreground">Open tickets folder</strong> above.
 						<br />
-						Reads local <span className="text-foreground">.md</span> ticket
-						files — nothing leaves your browser.
+						Reads local <span className="text-foreground">.md</span> ticket files — nothing leaves
+						your browser.
 					</div>
 				)}
 			</main>

@@ -150,8 +150,7 @@ export function deriveClaim(fm: Frontmatter): {
 		}
 	}
 
-	const owner =
-		fm.claimed_by ?? fm.claimedBy ?? fm.assignee ?? fm.assigned_to ?? fm.owner;
+	const owner = fm.claimed_by ?? fm.claimedBy ?? fm.assignee ?? fm.assigned_to ?? fm.owner;
 	if (owner) {
 		const v = Array.isArray(owner) ? owner.join(", ") : owner.toString().trim();
 		if (v && !NEGATIVE.includes(v.toLowerCase())) {

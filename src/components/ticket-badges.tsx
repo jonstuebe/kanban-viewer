@@ -5,13 +5,7 @@ import type { Ticket } from "@/lib/tickets";
 import { cn } from "@/lib/utils";
 
 /** A ticket's kind — moss-green, to sit apart from the amber claim. */
-export function TypeBadge({
-	ticket,
-	className,
-}: {
-	ticket: Ticket;
-	className?: string;
-}) {
+export function TypeBadge({ ticket, className }: { ticket: Ticket; className?: string }) {
 	if (!ticket.type) return null;
 	return (
 		<Badge
@@ -28,13 +22,7 @@ export function TypeBadge({
 }
 
 /** A staked claim — amber, lantern-lit. */
-export function ClaimBadge({
-	ticket,
-	className,
-}: {
-	ticket: Ticket;
-	className?: string;
-}) {
+export function ClaimBadge({ ticket, className }: { ticket: Ticket; className?: string }) {
 	if (!ticket.claimed) return null;
 	return (
 		<Badge
@@ -47,9 +35,7 @@ export function ClaimBadge({
 			<Flag className="size-2.5" />
 			claimed
 			{ticket.claimant ? (
-				<span className="text-foreground normal-case">
-					by {ticket.claimant}
-				</span>
+				<span className="text-foreground normal-case">by {ticket.claimant}</span>
 			) : null}
 		</Badge>
 	);

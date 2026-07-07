@@ -1,3 +1,6 @@
+import Markdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+
 import { ClaimBadge, TypeBadge } from "@/components/ticket-badges";
 import {
 	Dialog,
@@ -6,16 +9,9 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
-import { renderMarkdown } from "@/lib/markdown";
 import type { Ticket } from "@/lib/tickets";
 
-export function TicketDialog({
-	ticket,
-	onClose,
-}: {
-	ticket: Ticket | null;
-	onClose: () => void;
-}) {
+export function TicketDialog({ ticket, onClose }: { ticket: Ticket | null; onClose: () => void }) {
 	return (
 		<Dialog
 			open={ticket !== null}
@@ -46,13 +42,20 @@ export function TicketDialog({
 							</div>
 						)}
 
-						<div
-							className="prose prose-sm prose-invert max-w-none prose-headings:font-serif prose-headings:font-medium prose-a:text-moss-bright prose-code:rounded prose-code:bg-secondary prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:text-[0.85em] prose-code:before:content-none prose-code:after:content-none"
-							// biome-ignore lint/security/noDangerouslySetInnerHtml: renderMarkdown escapes all input before formatting
-							dangerouslySetInnerHTML={{
-								__html: renderMarkdown(ticket.body || "*(no body content)*"),
-							}}
-						/>
+						<div className="prose prose-sm prose-invert max-w-none prose-headings:font-serif prose-headings:font-medium prose-a:text-moss-bright prose-code:rounded prose-code:bg-secondary prose-code:px-1.5 prose-code:py-0.5 prose-code:font-mono prose-code:text-[0.85em] prose-code:before:content-none prose-code:after:content-none">
+							<Markdown
+								remarkPlugins={[remarkGfm]}
+								components={{
+									a: ({ href, children }) => (
+										<a href={href} target="_blank" rel="noopener noreferrer">
+											{children}
+										</a>
+									),
+								}}
+							>
+								{ticket.body || "*(no body content)*"}
+							</Markdown>
+						</div>
 					</>
 				)}
 			</DialogContent>

@@ -33,24 +33,18 @@ export async function pickDirectory(): Promise<FileSystemDirectoryHandle | null>
 
 const isMarkdown = (name: string) => name.toLowerCase().endsWith(".md");
 
-export async function loadFromFileList(
-	files: FileList | File[],
-): Promise<Ticket[]> {
+export async function loadFromFileList(files: FileList | File[]): Promise<Ticket[]> {
 	const tickets: Ticket[] = [];
 	for (const f of Array.from(files)) {
 		if (!isMarkdown(f.name)) continue;
 		const text = await f.text();
-		const relPath =
-			(f as File & { webkitRelativePath?: string }).webkitRelativePath ||
-			f.name;
+		const relPath = (f as File & { webkitRelativePath?: string }).webkitRelativePath || f.name;
 		tickets.push(deriveTicket(relPath, text));
 	}
 	return tickets;
 }
 
-export async function loadFromDirHandle(
-	handle: FileSystemDirectoryHandle,
-): Promise<Ticket[]> {
+export async function loadFromDirHandle(handle: FileSystemDirectoryHandle): Promise<Ticket[]> {
 	const tickets: Ticket[] = [];
 	async function walk(dir: FileSystemDirectoryHandle, prefix: string) {
 		// `entries()` is part of the FSA spec; iterate name/handle pairs.
@@ -72,9 +66,7 @@ export async function loadFromDirHandle(
 	return tickets;
 }
 
-export async function loadFromDataTransferItems(
-	items: DataTransferItemList,
-): Promise<Ticket[]> {
+export async function loadFromDataTransferItems(items: DataTransferItemList): Promise<Ticket[]> {
 	const tickets: Ticket[] = [];
 
 	async function walkEntry(entry: FileSystemEntry, prefix: string) {
