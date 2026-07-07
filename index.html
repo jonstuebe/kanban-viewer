@@ -171,6 +171,66 @@
   }
   .empty-col{color:var(--dim);font-family:var(--mono);font-size:11px;padding:6px 2px;}
 
+  /* claimed tickets — a staked claim, lantern-lit against the fog */
+  .card.claimed{
+    border-color:var(--amber);
+    background:
+      linear-gradient(180deg, rgba(201,154,75,0.10), rgba(201,154,75,0.02)),
+      var(--bg-card);
+    box-shadow:0 0 0 1px rgba(201,154,75,0.25), 0 0 14px -4px rgba(201,154,75,0.55);
+    animation:claim-glow 3.2s ease-in-out infinite;
+  }
+  .card.claimed:hover{border-color:var(--amber);}
+  .card.claimed::before{
+    content:"";
+    position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:linear-gradient(180deg, var(--amber), transparent);
+    border-radius:5px 0 0 5px;
+  }
+  .card{position:relative;}
+  .claim-badge{
+    margin-top:9px;
+    display:inline-flex;align-items:center;gap:5px;
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--amber);
+    background:rgba(201,154,75,0.10);
+    border:1px solid rgba(201,154,75,0.45);
+    border-radius:10px;
+    padding:2px 8px;
+  }
+  .claim-badge .flag{font-size:10px;line-height:1;}
+  .claim-badge .who{color:var(--ink);text-transform:none;letter-spacing:0.02em;}
+  #modal .claim-badge{margin:0 0 14px;font-size:10px;}
+
+  /* type chip — a ticket's kind, in moss to sit apart from the amber claim */
+  .type-badge{
+    margin-top:9px;
+    display:inline-flex;align-items:center;gap:5px;
+    font-family:var(--mono);
+    font-size:9px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--moss-bright);
+    background:rgba(111,143,106,0.12);
+    border:1px solid rgba(111,143,106,0.45);
+    border-radius:10px;
+    padding:2px 8px;
+  }
+  .type-badge .kind{font-size:10px;line-height:1;}
+  /* keep type + claim chips tidy when both are present */
+  .type-badge + .claim-badge{margin-left:6px;}
+  #modal .type-badge{margin:0 8px 14px 0;font-size:10px;}
+  @keyframes claim-glow{
+    0%,100%{box-shadow:0 0 0 1px rgba(201,154,75,0.22), 0 0 10px -4px rgba(201,154,75,0.40);}
+    50%    {box-shadow:0 0 0 1px rgba(201,154,75,0.32), 0 0 18px -3px rgba(201,154,75,0.70);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .card.claimed{animation:none;}
+  }
+
   /* modal */
   #overlay{
     position:fixed;inset:0;background:rgba(10,12,10,0.7);
@@ -324,6 +384,12 @@
     let tags = fm.tags || fm.labels || [];
     if (!Array.isArray(tags)) tags = [tags];
 
+    const { claimed, claimant } = deriveClaim(fm);
+
+    let type = fm.type || fm.kind || fm.category || null;
+    if (Array.isArray(type)) type = type[0];
+    if (type != null) type = type.toString().trim() || null;
+
     return {
       id: fm.id || filename,
       title,
@@ -331,10 +397,42 @@
       statusRaw: status,
       statusSource,
       tags,
+      type,
+      claimed,
+      claimant,
       path,
       body: body.trim(),
       fm
     };
+  }
+
+  // A ticket is "claimed" when someone has staked ownership of it, via a
+  // `claimed:` flag or any of the assignee-style fields below.
+  function deriveClaim(fm){
+    const NEGATIVE = ['', 'false', 'no', '0', 'none', 'unclaimed', 'null'];
+    const BOOLEANISH = ['true', 'yes', '1', 'claimed'];
+    let claimed = false;
+    let claimant = null;
+
+    const flag = fm.claimed;
+    if (flag !== undefined && flag !== null){
+      const v = flag.toString().trim();
+      if (!NEGATIVE.includes(v.toLowerCase())){
+        claimed = true;
+        if (!BOOLEANISH.includes(v.toLowerCase())) claimant = v;
+      }
+    }
+
+    const owner = fm.claimed_by || fm.claimedBy || fm.assignee || fm.assigned_to || fm.owner;
+    if (owner){
+      const v = Array.isArray(owner) ? owner.join(', ') : owner.toString().trim();
+      if (v && !NEGATIVE.includes(v.toLowerCase())){
+        claimed = true;
+        claimant = claimant || v;
+      }
+    }
+
+    return { claimed, claimant };
   }
 
   // --- minimal markdown renderer ------------------------------------------
@@ -385,6 +483,10 @@
       groups[t.status] = groups[t.status] || [];
       groups[t.status].push(t);
     });
+    const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+    Object.values(groups).forEach(list =>
+      list.sort((a, b) => collator.compare(a.id, b.id))
+    );
     const statuses = Object.keys(groups).sort((a,b) => orderIndex(a) - orderIndex(b));
 
     statuses.forEach((status, idx) => {
@@ -424,11 +526,12 @@
 
   function renderCard(t){
     const card = document.createElement('div');
-    card.className = 'card';
+    card.className = 'card' + (t.claimed ? ' claimed' : '');
     card.innerHTML = `
       <div class="id">${escapeHtml(t.id)}</div>
       <div class="title">${escapeHtml(t.title)}</div>
       ${t.tags.length ? `<div class="tags">${t.tags.map(tag => `<span class="tag">${escapeHtml(tag)}</span>`).join('')}</div>` : ''}
+      ${(t.type || t.claimed) ? `<div class="badges">${typeBadge(t)}${t.claimed ? claimBadge(t) : ''}</div>` : ''}
     `;
     card.addEventListener('click', () => openModal(t));
     return card;
@@ -440,6 +543,7 @@
       <div class="id">${escapeHtml(t.id)} · ${escapeHtml(t.path)}</div>
       <h2>${escapeHtml(t.title)}</h2>
       <div class="meta">status: ${escapeHtml(t.statusRaw)}${t.tags.length ? ' · ' + t.tags.map(escapeHtml).join(', ') : ''}</div>
+      ${typeBadge(t)}${t.claimed ? claimBadge(t) : ''}
       <div class="body-render">${renderMarkdown(t.body || '*(no body content)*')}</div>
     `;
     document.getElementById('modal-close').addEventListener('click', closeModal);
@@ -447,6 +551,18 @@
   }
   function closeModal(){ overlay.classList.remove('show'); }
   overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+
+  function typeBadge(t){
+    if (!t.type) return '';
+    return `<span class="type-badge"><span class="kind">◆</span>${escapeHtml(t.type)}</span>`;
+  }
+
+  function claimBadge(t){
+    const who = t.claimant
+      ? `<span class="who">${escapeHtml(t.claimant)}</span>`
+      : '';
+    return `<span class="claim-badge"><span class="flag">⚑</span>claimed${who ? ' by ' : ''}${who}</span>`;
+  }
 
   function escapeHtml(s){
     return (s || '').toString().replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
