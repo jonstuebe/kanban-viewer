@@ -1,47 +1,40 @@
-import { ClaimBadge, TypeBadge } from "@/components/ticket-badges";
-import { Badge } from "@/components/ui/badge";
+import { ClaimChip, TypeChip } from "@/components/ticket-badges";
 import type { Ticket } from "@/lib/tickets";
 import { cn } from "@/lib/utils";
 
 export function TicketCard({
 	ticket,
+	index = 0,
 	onSelect,
 }: {
 	ticket: Ticket;
+	index?: number;
 	onSelect: (ticket: Ticket) => void;
 }) {
+	const hasMeta = Boolean(ticket.type) || ticket.claimed;
+
 	return (
 		<button
 			type="button"
 			onClick={() => onSelect(ticket)}
+			style={{ "--wf-i": index } as React.CSSProperties}
 			className={cn(
-				"group relative w-full cursor-pointer rounded-md border border-border bg-card p-3 text-left",
-				"transition-[transform,border-color] duration-150 hover:-translate-y-px hover:border-moss-bright",
-				"focus-visible:border-moss-bright focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:outline-none",
-				ticket.claimed && "wf-claimed hover:border-amber",
+				"wf-enter group flex w-full cursor-pointer flex-col gap-2 rounded-lg border bg-elevated p-3 text-left",
+				"transition-[border-color,box-shadow] duration-150 ease-[var(--ease-out)]",
+				"hover:shadow-[var(--shadow-lift)]",
+				"focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface focus-visible:outline-none",
+				ticket.claimed ? "border-warning/70" : "border-border hover:border-border-strong",
 			)}
 		>
-			<div className="font-mono text-[10px] tracking-wide text-amber">{ticket.id}</div>
-			<div className="mt-1 text-sm leading-snug text-foreground">{ticket.title}</div>
+			<span className="font-mono text-[11px] leading-none tracking-tight text-ink-muted">
+				{ticket.id}
+			</span>
+			<span className="text-sm leading-snug font-medium text-ink text-pretty">{ticket.title}</span>
 
-			{ticket.tags.length > 0 && (
-				<div className="mt-2 flex flex-wrap gap-1.5">
-					{ticket.tags.map((tag) => (
-						<Badge
-							key={tag}
-							variant="outline"
-							className="border-border font-mono text-[9px] tracking-wide text-muted-foreground"
-						>
-							{tag}
-						</Badge>
-					))}
-				</div>
-			)}
-
-			{(ticket.type || ticket.claimed) && (
-				<div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-					<TypeBadge ticket={ticket} />
-					<ClaimBadge ticket={ticket} />
+			{hasMeta && (
+				<div className="mt-0.5 flex flex-wrap items-center gap-1.5">
+					<ClaimChip ticket={ticket} />
+					<TypeChip ticket={ticket} />
 				</div>
 			)}
 		</button>

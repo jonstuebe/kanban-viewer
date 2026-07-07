@@ -1,26 +1,34 @@
-import { FolderOpen, RefreshCw } from "lucide-react";
+import { FolderOpen, Moon, RefreshCw, RotateCcw, Sun } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { BoardColumn } from "@/components/board-column";
 import { TicketDialog } from "@/components/ticket-dialog";
 import { Button } from "@/components/ui/button";
+import { useTheme } from "@/hooks/use-theme";
 import { useTicketFolder } from "@/hooks/use-ticket-folder";
 import { supportsFSA } from "@/lib/loader";
 import { groupIntoColumns, type Ticket } from "@/lib/tickets";
 import { cn } from "@/lib/utils";
 
-export function WayfinderBoard() {
-	const folder = useTicketFolder();
+export function WayfinderBoard({
+	folderName,
+	onFolderNameChange,
+}: {
+	folderName?: string;
+	onFolderNameChange: (name: string | undefined) => void;
+}) {
+	const folder = useTicketFolder({ folderName, onFolderNameChange });
+	const { theme, toggle } = useTheme();
 	const [selected, setSelected] = useState<Ticket | null>(null);
 	const [dragging, setDragging] = useState(false);
 	const fileInputRef = useRef<HTMLInputElement>(null);
 
 	const columns = useMemo(() => groupIntoColumns(folder.tickets), [folder.tickets]);
+	const hasBoard = folder.loaded && columns.length > 0;
 
 	// `webkitdirectory` isn't in React's input types — set it imperatively.
 	useEffect(() => {
-		const el = fileInputRef.current;
-		if (el) el.setAttribute("webkitdirectory", "");
+		fileInputRef.current?.setAttribute("webkitdirectory", "");
 	}, []);
 
 	const openFolder = () => {
@@ -42,7 +50,10 @@ export function WayfinderBoard() {
 				e.preventDefault();
 				setDragging(true);
 			}}
-			onDragLeave={() => setDragging(false)}
+			onDragLeave={(e) => {
+				// only clear when the pointer actually leaves the window
+				if (e.relatedTarget === null) setDragging(false);
+			}}
 			onDrop={(e) => {
 				e.preventDefault();
 				setDragging(false);
@@ -51,39 +62,40 @@ export function WayfinderBoard() {
 				}
 			}}
 		>
-			<header className="flex flex-wrap items-end justify-between gap-4 border-b border-border px-8 pt-7 pb-4.5">
-				<div className="flex flex-col gap-1">
-					<span className="font-mono text-[11px] tracking-[0.18em] text-moss-bright uppercase">
-						Wayfinder · Ticket Map
-					</span>
-					<h1 className="text-3xl font-medium tracking-tight">Wayfinder Board</h1>
-					<p className="text-[13px] text-muted-foreground">
-						A live view of the tickets charting a route through the fog.
-					</p>
+			<header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b border-border px-6 py-4 sm:px-8">
+				<div className="flex flex-col gap-0.5">
+					<h1 className="text-2xl leading-none font-semibold tracking-[-0.01em] text-ink">
+						Wayfinder Board
+					</h1>
+					<p className="text-sm text-ink-muted">A live board of your markdown tickets.</p>
 				</div>
 
-				<div className="flex flex-wrap items-center gap-2.5">
-					<span className="font-mono text-[11px] text-muted-foreground">{folder.status}</span>
+				<div className="flex flex-wrap items-center gap-2">
+					<span className="mr-1 hidden max-w-[22ch] truncate font-mono text-[11px] text-ink-muted sm:inline">
+						{folder.status}
+					</span>
 					{folder.canRefresh && (
 						<Button
-							variant="outline"
+							variant="secondary"
 							size="sm"
 							onClick={() => void folder.refresh()}
 							disabled={folder.busy}
-							className="font-mono text-xs"
 						>
 							<RefreshCw className={cn(folder.busy && "animate-spin")} />
 							Refresh
 						</Button>
 					)}
-					<Button
-						size="sm"
-						onClick={openFolder}
-						disabled={folder.busy}
-						className="font-mono text-xs"
-					>
+					<Button size="sm" onClick={openFolder} disabled={folder.busy}>
 						<FolderOpen />
-						Open tickets folder
+						{hasBoard ? "Change folder" : "Open folder"}
+					</Button>
+					<Button
+						variant="secondary"
+						size="icon-sm"
+						onClick={toggle}
+						aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+					>
+						{theme === "dark" ? <Moon /> : <Sun />}
 					</Button>
 					<input
 						ref={fileInputRef}
@@ -97,9 +109,9 @@ export function WayfinderBoard() {
 				</div>
 			</header>
 
-			<main className="px-8 pt-5.5 pb-16">
-				{folder.loaded && columns.length > 0 ? (
-					<div className="flex items-start gap-4.5 overflow-x-auto pb-5">
+			<main className="px-6 py-6 sm:px-8">
+				{hasBoard ? (
+					<div className="flex items-start gap-4 overflow-x-auto pb-4">
 						{columns.map((column, index) => (
 							<BoardColumn
 								key={column.status}
@@ -110,20 +122,50 @@ export function WayfinderBoard() {
 						))}
 					</div>
 				) : (
-					<div
-						className={cn(
-							"mt-4 rounded-md border border-dashed border-border px-5 py-16 text-center font-mono text-[13px] text-muted-foreground transition-colors",
-							dragging && "border-moss-bright bg-moss/6 text-moss-bright",
+					<div className="mx-auto mt-6 flex max-w-md flex-col items-center gap-3 rounded-xl border border-dashed border-border bg-surface px-6 py-16 text-center">
+						{folder.needsPermission && folderName ? (
+							<>
+								<p className="text-sm text-ink-muted">
+									Pick up where you left off with{" "}
+									<span className="font-medium text-ink">“{folderName}”</span>.
+								</p>
+								<Button size="sm" onClick={() => void folder.resumeFolder()} disabled={folder.busy}>
+									<RotateCcw />
+									Reopen folder
+								</Button>
+							</>
+						) : (
+							<p className="text-sm text-ink-muted">
+								Drop a tickets folder here, or{" "}
+								<button
+									type="button"
+									onClick={openFolder}
+									className="font-medium text-ink underline decoration-border-strong underline-offset-2 hover:decoration-current"
+								>
+									open one
+								</button>{" "}
+								from the toolbar.
+							</p>
 						)}
-					>
-						Drop your wayfinder tickets folder here, or{" "}
-						<strong className="text-foreground">Open tickets folder</strong> above.
-						<br />
-						Reads local <span className="text-foreground">.md</span> ticket files — nothing leaves
-						your browser.
+						<p className="font-mono text-[11px] text-ink-faint">
+							Reads local .md files — nothing leaves your browser.
+						</p>
 					</div>
 				)}
 			</main>
+
+			{/* drag feedback — clear target while a folder is being dropped anywhere */}
+			<div
+				aria-hidden
+				className={cn(
+					"pointer-events-none fixed inset-3 z-40 flex items-center justify-center rounded-xl border-2 border-dashed border-info bg-info/8 transition-opacity duration-150 ease-[var(--ease-out)]",
+					dragging ? "opacity-100" : "opacity-0",
+				)}
+			>
+				<span className="rounded-md bg-elevated px-3 py-1.5 font-mono text-xs text-ink shadow-[var(--shadow-lift)]">
+					Drop to load folder
+				</span>
+			</div>
 
 			<TicketDialog ticket={selected} onClose={() => setSelected(null)} />
 		</div>

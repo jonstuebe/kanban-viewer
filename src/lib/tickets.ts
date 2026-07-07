@@ -79,6 +79,43 @@ export function orderIndex(status: string): number {
 	return i === -1 ? 999 : i;
 }
 
+/**
+ * Semantic tone for a status. Color is rationed to state (see DESIGN.md):
+ * blocked → danger, anything in-flight → info, terminal → success. Everything
+ * else (backlog, todo, unsorted, unknown) is neutral and carries no hue.
+ */
+export type StatusTone = "danger" | "info" | "success" | "neutral";
+
+const TONE_MAP: Record<string, StatusTone> = {
+	blocked: "danger",
+	waiting: "danger",
+	fog: "info",
+	foggy: "info",
+	"fog-of-war": "info",
+	investigating: "info",
+	investigation: "info",
+	research: "info",
+	researching: "info",
+	prototyping: "info",
+	prototype: "info",
+	grilling: "info",
+	"in-progress": "info",
+	"in progress": "info",
+	doing: "info",
+	active: "info",
+	review: "info",
+	"in-review": "info",
+	resolved: "success",
+	answered: "success",
+	done: "success",
+	closed: "success",
+	archived: "success",
+};
+
+export function statusTone(status: string): StatusTone {
+	return TONE_MAP[status] ?? "neutral";
+}
+
 function stripQuotes(s: string): string {
 	return s.replace(/^["']|["']$/g, "");
 }

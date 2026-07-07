@@ -2,6 +2,9 @@ import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 
 import appCss from "../styles.css?url";
 
+// Applied before first paint so the stored theme never flashes. Dark by default.
+const NO_FLASH_THEME = `(function(){try{var t=localStorage.getItem("wf-theme");var d=document.documentElement;d.classList.toggle("dark",t!=="light");}catch(e){}})();`;
+
 export const Route = createRootRoute({
 	head: () => ({
 		meta: [
@@ -17,8 +20,7 @@ export const Route = createRootRoute({
 			},
 			{
 				name: "description",
-				content:
-					"A local-first kanban viewer for markdown tickets — charting a route through the fog.",
+				content: "A local-first kanban viewer for markdown tickets. Nothing leaves your browser.",
 			},
 		],
 		links: [
@@ -33,8 +35,10 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
 	return (
-		<html lang="en" className="dark">
+		<html lang="en" className="dark" suppressHydrationWarning>
 			<head>
+				{/* static, self-authored no-flash theme snippet; must run before paint */}
+				<script dangerouslySetInnerHTML={{ __html: NO_FLASH_THEME }} />
 				<HeadContent />
 			</head>
 			<body>

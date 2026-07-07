@@ -1,42 +1,58 @@
-import { Diamond, Flag } from "lucide-react";
-
-import { Badge } from "@/components/ui/badge";
-import type { Ticket } from "@/lib/tickets";
+import { type StatusTone, statusTone, type Ticket } from "@/lib/tickets";
 import { cn } from "@/lib/utils";
 
-/** A ticket's kind — moss-green, to sit apart from the amber claim. */
-export function TypeBadge({ ticket, className }: { ticket: Ticket; className?: string }) {
-	if (!ticket.type) return null;
+const TONE_DOT: Record<StatusTone, string> = {
+	danger: "bg-danger",
+	info: "bg-info",
+	success: "bg-success",
+	neutral: "bg-ink-faint",
+};
+
+const chipBase =
+	"inline-flex items-center gap-1.5 rounded-sm px-1.5 py-0.5 font-mono text-[11px] leading-none";
+
+/** A 6px status dot, colored by the status's semantic tone. */
+export function StatusDot({ status, className }: { status: string; className?: string }) {
 	return (
-		<Badge
-			variant="outline"
-			className={cn(
-				"gap-1 border-moss/45 bg-moss/12 font-mono text-[9px] tracking-wider text-moss-bright uppercase",
-				className,
-			)}
-		>
-			<Diamond className="size-2.5 fill-current" />
-			{ticket.type}
-		</Badge>
+		<span
+			aria-hidden
+			className={cn("size-1.5 shrink-0 rounded-full", TONE_DOT[statusTone(status)], className)}
+		/>
 	);
 }
 
-/** A staked claim — amber, lantern-lit. */
-export function ClaimBadge({ ticket, className }: { ticket: Ticket; className?: string }) {
+/** status key + tone dot. The dot carries color; the text stays neutral. */
+export function StatusChip({ ticket, className }: { ticket: Ticket; className?: string }) {
+	return (
+		<span className={cn(chipBase, "text-ink-muted", className)}>
+			<StatusDot status={ticket.status} />
+			{ticket.statusRaw}
+		</span>
+	);
+}
+
+/** A ticket's kind — monochrome metadata, not status. */
+export function TypeChip({ ticket, className }: { ticket: Ticket; className?: string }) {
+	if (!ticket.type) return null;
+	return (
+		<span className={cn(chipBase, "bg-overlay text-ink-muted", className)}>{ticket.type}</span>
+	);
+}
+
+/** A staked claim — the system's single amber signal. Dot + owner name. */
+export function ClaimChip({ ticket, className }: { ticket: Ticket; className?: string }) {
 	if (!ticket.claimed) return null;
 	return (
-		<Badge
-			variant="outline"
+		<span
 			className={cn(
-				"gap-1 border-amber/45 bg-amber/10 font-mono text-[9px] tracking-wider text-amber uppercase",
+				chipBase,
+				"bg-warning/12 text-warning",
+				"[.dark_&]:text-[color-mix(in_oklch,var(--warning),white_15%)]",
 				className,
 			)}
 		>
-			<Flag className="size-2.5" />
-			claimed
-			{ticket.claimant ? (
-				<span className="text-foreground normal-case">by {ticket.claimant}</span>
-			) : null}
-		</Badge>
+			<span aria-hidden className="size-1.5 shrink-0 rounded-full bg-warning" />
+			{ticket.claimant ? `claimed · ${ticket.claimant}` : "claimed"}
+		</span>
 	);
 }
