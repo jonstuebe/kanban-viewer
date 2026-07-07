@@ -1,0 +1,284 @@
+{
+	"schemaVersion": 2,
+	"generatedAt": "2026-07-07T00:00:00.000Z",
+	"title": "Design System: Wayfinder Board",
+	"extensions": {
+		"colorMeta": {
+			"ink": {
+				"role": "neutral",
+				"displayName": "Ink",
+				"canonical": "oklch(0.97 0.002 265)",
+				"tonalRamp": [
+					"oklch(0.18 0.006 265)",
+					"oklch(0.26 0.007 265)",
+					"oklch(0.33 0.009 265)",
+					"oklch(0.41 0.010 265)",
+					"oklch(0.55 0.010 265)",
+					"oklch(0.68 0.009 265)",
+					"oklch(0.80 0.006 265)",
+					"oklch(0.97 0.002 265)"
+				]
+			},
+			"bg": {
+				"role": "neutral",
+				"displayName": "Background (cool graphite)",
+				"canonical": "oklch(0.18 0.006 265)",
+				"tonalRamp": [
+					"oklch(0.14 0.005 265)",
+					"oklch(0.18 0.006 265)",
+					"oklch(0.22 0.006 265)",
+					"oklch(0.26 0.007 265)",
+					"oklch(0.30 0.008 265)",
+					"oklch(0.33 0.009 265)",
+					"oklch(0.41 0.010 265)",
+					"oklch(0.52 0.010 265)"
+				]
+			},
+			"accent": {
+				"role": "primary",
+				"displayName": "Ink Accent",
+				"canonical": "oklch(0.97 0.002 265)",
+				"tonalRamp": [
+					"oklch(0.22 0.006 265)",
+					"oklch(0.33 0.009 265)",
+					"oklch(0.50 0.010 265)",
+					"oklch(0.65 0.008 265)",
+					"oklch(0.78 0.006 265)",
+					"oklch(0.88 0.004 265)",
+					"oklch(0.94 0.003 265)",
+					"oklch(0.97 0.002 265)"
+				]
+			},
+			"danger": {
+				"role": "tertiary",
+				"displayName": "Danger (blocked)",
+				"canonical": "oklch(0.62 0.19 20)",
+				"tonalRamp": [
+					"oklch(0.30 0.10 20)",
+					"oklch(0.40 0.14 20)",
+					"oklch(0.50 0.17 20)",
+					"oklch(0.62 0.19 20)",
+					"oklch(0.70 0.17 20)",
+					"oklch(0.80 0.12 20)",
+					"oklch(0.88 0.07 20)",
+					"oklch(0.95 0.03 20)"
+				]
+			},
+			"warning": {
+				"role": "tertiary",
+				"displayName": "Warning / Claimed (amber)",
+				"canonical": "oklch(0.77 0.11 70)",
+				"tonalRamp": [
+					"oklch(0.40 0.06 70)",
+					"oklch(0.50 0.08 70)",
+					"oklch(0.60 0.10 70)",
+					"oklch(0.68 0.11 70)",
+					"oklch(0.77 0.11 70)",
+					"oklch(0.85 0.09 70)",
+					"oklch(0.91 0.06 70)",
+					"oklch(0.96 0.03 70)"
+				]
+			},
+			"success": {
+				"role": "tertiary",
+				"displayName": "Success (done)",
+				"canonical": "oklch(0.75 0.13 160)",
+				"tonalRamp": [
+					"oklch(0.35 0.07 160)",
+					"oklch(0.45 0.09 160)",
+					"oklch(0.55 0.11 160)",
+					"oklch(0.65 0.13 160)",
+					"oklch(0.75 0.13 160)",
+					"oklch(0.83 0.10 160)",
+					"oklch(0.90 0.06 160)",
+					"oklch(0.95 0.03 160)"
+				]
+			},
+			"info": {
+				"role": "tertiary",
+				"displayName": "Info (in-flight)",
+				"canonical": "oklch(0.68 0.10 240)",
+				"tonalRamp": [
+					"oklch(0.32 0.06 240)",
+					"oklch(0.42 0.08 240)",
+					"oklch(0.52 0.09 240)",
+					"oklch(0.60 0.10 240)",
+					"oklch(0.68 0.10 240)",
+					"oklch(0.78 0.08 240)",
+					"oklch(0.87 0.05 240)",
+					"oklch(0.94 0.03 240)"
+				]
+			}
+		},
+		"typographyMeta": {
+			"display": {
+				"displayName": "Display",
+				"purpose": "Page title only — a modest tool header, never a hero."
+			},
+			"body": {
+				"displayName": "Body",
+				"purpose": "Default UI text and ticket titles; prose caps at 65–75ch."
+			},
+			"meta": {
+				"displayName": "Meta (mono)",
+				"purpose": "Machine values only: ticket IDs, counts, status keys."
+			}
+		},
+		"shadows": [
+			{
+				"name": "overlay",
+				"value": "0 12px 32px -8px oklch(0 0 0 / 0.5), 0 0 0 1px oklch(0 0 0 / 0.3)",
+				"purpose": "Ticket dialog and popovers — elements that float above the plane."
+			},
+			{
+				"name": "lift",
+				"value": "0 4px 16px -6px oklch(0 0 0 / 0.4)",
+				"purpose": "A card while hovered or dragged, to signal it left the column plane."
+			}
+		],
+		"motion": [
+			{
+				"name": "ease-out",
+				"value": "cubic-bezier(0.22, 1, 0.36, 1)",
+				"purpose": "Default easing (ease-out-quint) for state transitions and hovers."
+			},
+			{
+				"name": "duration-fast",
+				"value": "150ms",
+				"purpose": "Hover, focus, background/border state shifts."
+			},
+			{ "name": "duration-enter", "value": "200ms", "purpose": "Dialog open, card entrance." },
+			{
+				"name": "duration-exit",
+				"value": "120ms",
+				"purpose": "Dialog/overlay close — always faster than entrance."
+			},
+			{
+				"name": "stagger",
+				"value": "30ms",
+				"purpose": "Per-item delay for a subtle card/column entrance. Reduced-motion: 0."
+			}
+		],
+		"breakpoints": [
+			{ "name": "sm", "value": "640px" },
+			{ "name": "md", "value": "768px" },
+			{ "name": "lg", "value": "1024px" }
+		]
+	},
+	"components": [
+		{
+			"name": "Primary Button",
+			"kind": "button",
+			"refersTo": "button-primary",
+			"description": "The single highest-contrast action (e.g. Open tickets folder). Ink-accent fill.",
+			"html": "<button class=\"ds-btn-primary\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z\"/></svg>Open tickets folder</button>",
+			"css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 7px; background: oklch(0.97 0.002 265); color: oklch(0.22 0.006 265); font-family: Inter, system-ui, sans-serif; font-size: 0.8125rem; font-weight: 500; padding: 8px 14px; min-height: 32px; border: none; border-radius: 6px; cursor: pointer; transition: background 150ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-primary:hover { background: oklch(0.90 0.003 265); } .ds-btn-primary:focus-visible { outline: 2px solid oklch(0.97 0.002 265); outline-offset: 2px; }"
+		},
+		{
+			"name": "Secondary Button",
+			"kind": "button",
+			"refersTo": "button-secondary",
+			"description": "Neutral action (e.g. Refresh). Overlay fill with hairline border.",
+			"html": "<button class=\"ds-btn-secondary\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M3 21v-5h5\"/></svg>Refresh</button>",
+			"css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 7px; background: oklch(0.30 0.008 265); color: oklch(0.97 0.002 265); font-family: Inter, system-ui, sans-serif; font-size: 0.8125rem; font-weight: 500; padding: 8px 14px; min-height: 32px; border: 1px solid oklch(0.33 0.009 265); border-radius: 6px; cursor: pointer; transition: background 150ms cubic-bezier(0.22,1,0.36,1), border-color 150ms; } .ds-btn-secondary:hover { background: oklch(0.35 0.009 265); border-color: oklch(0.41 0.010 265); } .ds-btn-secondary:focus-visible { outline: 2px solid oklch(0.97 0.002 265); outline-offset: 2px; }"
+		},
+		{
+			"name": "Ticket Card",
+			"kind": "card",
+			"refersTo": "ticket-card",
+			"description": "Signature component. Mono ID, title, chip row. Flat at rest; lifts on hover.",
+			"html": "<article class=\"ds-ticket\" tabindex=\"0\"><span class=\"ds-ticket-id\">TICKET-042</span><h3 class=\"ds-ticket-title\">Render markdown tickets as a board</h3><div class=\"ds-ticket-chips\"><span class=\"ds-type-chip\">feature</span><span class=\"ds-status-chip\"><i class=\"ds-dot\" style=\"background:oklch(0.68 0.10 240)\"></i>in-progress</span></div></article>",
+			"css": ".ds-ticket { display: flex; flex-direction: column; gap: 8px; background: oklch(0.26 0.007 265); border: 1px solid oklch(0.33 0.009 265); border-radius: 8px; padding: 12px; cursor: pointer; transition: border-color 150ms cubic-bezier(0.22,1,0.36,1), box-shadow 150ms, transform 150ms; } .ds-ticket:hover { border-color: oklch(0.41 0.010 265); box-shadow: 0 4px 16px -6px oklch(0 0 0 / 0.4); transform: translateY(-1px); } .ds-ticket:focus-visible { outline: 2px solid oklch(0.97 0.002 265); outline-offset: 2px; } .ds-ticket-id { font-family: ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.01em; color: oklch(0.73 0.008 265); } .ds-ticket-title { margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: oklch(0.97 0.002 265); } .ds-ticket-chips { display: flex; flex-wrap: wrap; gap: 6px; } .ds-type-chip { font-family: ui-monospace, \"SF Mono\", Menlo, monospace; font-size: 0.75rem; color: oklch(0.73 0.008 265); background: oklch(0.30 0.008 265); border-radius: 4px; padding: 2px 6px; } .ds-status-chip { display: inline-flex; align-items: center; gap: 5px; font-family: ui-monospace, \"SF Mono\", Menlo, monospace; font-size: 0.75rem; color: oklch(0.73 0.008 265); padding: 2px 4px; } .ds-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }"
+		},
+		{
+			"name": "Ticket Card (Claimed)",
+			"kind": "card",
+			"refersTo": "ticket-card-claimed",
+			"description": "A staked claim: full 1px amber border + a claimed chip naming the owner. No stripe, no glow.",
+			"html": "<article class=\"ds-ticket-claimed\" tabindex=\"0\"><span class=\"ds-ticket-id\">TICKET-018</span><h3 class=\"ds-ticket-title-c\">Chart a route through the fog</h3><div class=\"ds-ticket-chips\"><span class=\"ds-claim-chip\"><i class=\"ds-dot\" style=\"background:oklch(0.77 0.11 70)\"></i>Ada</span><span class=\"ds-type-chip2\">spike</span></div></article>",
+			"css": ".ds-ticket-claimed { display: flex; flex-direction: column; gap: 8px; background: oklch(0.26 0.007 265); border: 1px solid oklch(0.77 0.11 70); border-radius: 8px; padding: 12px; cursor: pointer; transition: box-shadow 150ms cubic-bezier(0.22,1,0.36,1), transform 150ms; } .ds-ticket-claimed:hover { box-shadow: 0 4px 16px -6px oklch(0 0 0 / 0.4); transform: translateY(-1px); } .ds-ticket-claimed:focus-visible { outline: 2px solid oklch(0.97 0.002 265); outline-offset: 2px; } .ds-ticket-title-c { margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 0.875rem; font-weight: 500; line-height: 1.4; color: oklch(0.97 0.002 265); } .ds-claim-chip { display: inline-flex; align-items: center; gap: 5px; font-family: ui-monospace, \"SF Mono\", Menlo, monospace; font-size: 0.75rem; color: oklch(0.85 0.09 70); background: oklch(0.77 0.11 70 / 0.12); border-radius: 4px; padding: 2px 6px; } .ds-type-chip2 { font-family: ui-monospace, \"SF Mono\", Menlo, monospace; font-size: 0.75rem; color: oklch(0.73 0.008 265); background: oklch(0.30 0.008 265); border-radius: 4px; padding: 2px 6px; } .ds-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }"
+		},
+		{
+			"name": "Status Chip",
+			"kind": "chip",
+			"refersTo": "status-chip",
+			"description": "Mono status key preceded by a semantic dot. The dot carries color; the text stays neutral.",
+			"html": "<span class=\"ds-status\"><i class=\"ds-sdot\" style=\"background:oklch(0.62 0.19 20)\"></i>blocked</span>",
+			"css": ".ds-status { display: inline-flex; align-items: center; gap: 5px; font-family: ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, monospace; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.01em; color: oklch(0.73 0.008 265); padding: 2px 6px; border-radius: 4px; } .ds-sdot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }"
+		},
+		{
+			"name": "Board Column",
+			"kind": "custom",
+			"refersTo": "board-column",
+			"description": "Surface panel with sticky header, mono count pill, and a semantic top accent only for stateful columns.",
+			"html": "<section class=\"ds-col\"><header class=\"ds-col-head\"><span class=\"ds-col-title\">In Progress</span><span class=\"ds-col-count\">4</span></header><div class=\"ds-col-body\"><div class=\"ds-col-ph\"></div><div class=\"ds-col-ph\"></div></div></section>",
+			"css": ".ds-col { display: flex; flex-direction: column; width: 300px; max-height: 420px; background: oklch(0.22 0.006 265); border: 1px solid oklch(0.33 0.009 265); border-top: 2px solid oklch(0.68 0.10 240); border-radius: 8px; overflow: hidden; } .ds-col-head { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: oklch(0.22 0.006 265); border-bottom: 1px solid oklch(0.33 0.009 265); } .ds-col-title { font-family: Inter, system-ui, sans-serif; font-size: 0.9375rem; font-weight: 600; color: oklch(0.97 0.002 265); } .ds-col-count { font-family: ui-monospace, \"SF Mono\", Menlo, monospace; font-size: 0.75rem; color: oklch(0.73 0.008 265); background: oklch(0.30 0.008 265); border-radius: 4px; padding: 1px 7px; } .ds-col-body { display: flex; flex-direction: column; gap: 8px; padding: 10px; overflow-y: auto; } .ds-col-ph { height: 52px; background: oklch(0.26 0.007 265); border: 1px solid oklch(0.33 0.009 265); border-radius: 8px; }"
+		},
+		{
+			"name": "Empty State / Drop Zone",
+			"kind": "custom",
+			"refersTo": "empty-dropzone",
+			"description": "First-run teaching surface. Dashed region, plain instruction, mono privacy line surfaced as a feature.",
+			"html": "<div class=\"ds-drop\"><p class=\"ds-drop-main\">Drop a tickets folder here, or <strong>Open tickets folder</strong> above.</p><p class=\"ds-drop-note\">Reads local .md files — nothing leaves your browser.</p></div>",
+			"css": ".ds-drop { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; padding: 56px 24px; background: oklch(0.22 0.006 265); border: 1px dashed oklch(0.33 0.009 265); border-radius: 12px; transition: border-color 150ms cubic-bezier(0.22,1,0.36,1), background 150ms; } .ds-drop-main { margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 0.875rem; color: oklch(0.73 0.008 265); } .ds-drop-main strong { color: oklch(0.97 0.002 265); font-weight: 600; } .ds-drop-note { margin: 0; font-family: ui-monospace, \"SF Mono\", Menlo, monospace; font-size: 0.75rem; color: oklch(0.73 0.008 265); }"
+		}
+	],
+	"narrative": {
+		"northStar": "The Quiet Instrument",
+		"overview": "Wayfinder Board is an instrument, not a destination. It sits in a browser tab beside an editor and does one thing with total composure: turn a folder of markdown files into a board you can read at a glance. The design earns trust the way a good pro tool does — through precision and restraint, never through decoration. The system is dark-first on a family of cool neutrals (a whisper of blue at hue 265, chroma below 0.01), with a faithful light mirror. There is exactly one accent, and it is ink — near-white on dark, near-black on light — so actual color is reserved entirely for state: red is trouble, amber is a staked claim, green is done, blue is in-flight.",
+		"keyCharacteristics": [
+			"Dark-first cool-neutral surfaces; depth from tone, not shadow.",
+			"One ink accent; hue reserved entirely for status.",
+			"Inter for everything, mono for IDs, counts, and status labels.",
+			"Fixed rem type scale (~1.2 ratio) — a tool, not a poster.",
+			"Responsive motion: fast feedback, subtle entrances, zero choreography."
+		],
+		"rules": [
+			{
+				"name": "The One-Hue Rule",
+				"body": "Color equals state. If an element is not communicating danger, a claim, done, or in-flight, it is drawn from the neutral graphite ramp. A colored element that isn't a status is a bug.",
+				"section": "colors"
+			},
+			{
+				"name": "The Ink-Accent Rule",
+				"body": "Emphasis is contrast, not color. The primary action is the lightest thing on a dark screen (or the darkest on a light one). Never introduce a second accent hue to add interest.",
+				"section": "colors"
+			},
+			{
+				"name": "The Fixed-Scale Rule",
+				"body": "Type sizes are fixed rem, never clamp(). This is a tool viewed at consistent DPI; density adapts through layout, not shrinking type.",
+				"section": "typography"
+			},
+			{
+				"name": "The Mono-Means-Data Rule",
+				"body": "Mono is for machine values only (IDs, counts, status keys). Never set prose, buttons, or headings in mono for developer flavor.",
+				"section": "typography"
+			},
+			{
+				"name": "The Flat-At-Rest Rule",
+				"body": "Surfaces are flat until something changes. Depth is tonal; shadow is a response to state (hover, drag, overlay), never ambient decoration.",
+				"section": "elevation"
+			}
+		],
+		"dos": [
+			"Do keep color equal to state: neutral graphite for everything, semantic hue only for danger / claimed / done / in-flight.",
+			"Do signal emphasis with the ink accent's contrast, not a color.",
+			"Do convey depth tonally; add a shadow only on hover, drag, or overlay.",
+			"Do pair every status/claim color with text or a dot — never color alone (WCAG AA).",
+			"Do give every interactive control a visible :focus-visible ink ring, and a prefers-reduced-motion alternative for every transition.",
+			"Do set IDs, counts, and status keys in mono; everything else in Inter.",
+			"Do keep the page title modest (1.5rem) — this is a tool header, not a hero."
+		],
+		"donts": [
+			"Don't evoke generic SaaS / Jira: no corporate blue, no dense enterprise chrome, no hero-metric dashboard tiles.",
+			"Don't evoke a Trello clone: no rainbow labels, no pill chips, no playful all-rounded cards.",
+			"Don't evoke cliché AI dark mode: no purple gradients, no glowing glass, no neon accents. Glassmorphism is forbidden.",
+			"Don't use a cream / beige or any warm-paper background. The neutrals are cool (hue 265).",
+			"Don't put a border-left / border-right stripe > 1px on any card (including the claimed card). Use a full 1px border.",
+			"Don't use gradient text (background-clip: text) anywhere.",
+			"Don't add pulsing/looping ambient animation. Motion responds to state; it never idles.",
+			"Don't set prose, buttons, or headings in mono for developer flavor.",
+			"Don't use clamp() for UI type, or ink-faint for anything a user reads."
+		]
+	}
+}
