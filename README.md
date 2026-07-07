@@ -42,6 +42,40 @@ All fields are optional:
 - **tags** — falls back to `labels`.
 - **id** — falls back to the filename.
 
+### Claimed tickets
+
+A ticket someone has staked a claim on gets a lantern-lit, amber-glowing card
+(and a matching badge in the detail view). A ticket counts as **claimed** when
+its frontmatter has either:
+
+- `claimed: true` (or a name, e.g. `claimed: Ada` — the name is shown), or
+- any assignee-style field: `claimed_by`, `assignee`, `assigned_to`, or `owner`.
+
+```markdown
+---
+id: TICKET-042
+title: Chart a route through the fog
+status: in-progress
+assignee: Ada
+---
+```
+
+Values like `false`, `no`, `none`, or `unclaimed` are treated as unclaimed.
+
+### Ticket type
+
+A `type:` field (aliases: `kind`, `category`) renders as a moss-green chip on
+the card and in the detail view — handy for marking a ticket as a `bug`,
+`feature`, `spike`, etc.
+
+```markdown
+---
+id: TICKET-042
+title: Chart a route through the fog
+type: spike
+---
+```
+
 ### Status columns
 
 Columns are ordered along a rough backlog → done flow. Recognized statuses
